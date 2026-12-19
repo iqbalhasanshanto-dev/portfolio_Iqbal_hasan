@@ -29,6 +29,15 @@
 
   <main class="case-main" id="caseMain"></main>
 
+  <!-- ============ LIGHTBOX MODAL ============ -->
+  <div class="lightbox is-hidden-el" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" class="label lightbox__close" id="lightboxClose" aria-label="Close image preview">Close &times;</button>
+    <figure class="lightbox__figure">
+      <img src="" alt="" id="lightboxImg" class="lightbox__img">
+      <figcaption class="label lightbox__caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer site-footer--compact">
     <div class="container site-footer__inner">
