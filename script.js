@@ -282,24 +282,22 @@ function initWorkCarousel() {
 
     return `
       <article class="work-card">
-        <a href="project.html?slug=${encodeURIComponent(project.slug)}" class="work-card__poster-link">
+        <div class="work-card__poster-wrap">
           <img src="${escapeHtml(project.card_image)}" alt="${escapeHtml(project.title)} poster" class="work-card__poster" loading="lazy">
           <span class="label work-card__badge">${escapeHtml(project.category_label)}</span>
-        </a>
+        </div>
         <div class="work-card__body">
           <div class="work-card__meta">
             <span class="label">${String(index + 1).padStart(2, "0")}</span>
             <span class="label">${escapeHtml(project.discipline)}</span>
           </div>
-          <a href="project.html?slug=${encodeURIComponent(project.slug)}">
-            <h3 class="work-card__title">${escapeHtml(project.title)}</h3>
-          </a>
+          <h3 class="work-card__title">${escapeHtml(project.title)}</h3>
           <p class="work-card__summary">${escapeHtml(project.summary)}</p>
           <div class="work-card__actions">
+            <a href="project.html?slug=${encodeURIComponent(project.slug)}" class="btn work-card__cta">Case study &rarr;</a>
             <div class="work-card__ext-group">
               ${extLinks.join("")}
             </div>
-            <a href="project.html?slug=${encodeURIComponent(project.slug)}" class="label work-card__link work-card__link--primary">Case study &rarr;</a>
           </div>
         </div>
       </article>
