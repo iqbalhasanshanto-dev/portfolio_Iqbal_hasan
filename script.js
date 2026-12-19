@@ -258,8 +258,6 @@ function initWorkCarousel() {
   const viewport = document.getElementById("workViewport");
   const prevBtn = document.getElementById("workPrev");
   const nextBtn = document.getElementById("workNext");
-  const prevMobile = document.getElementById("workPrevMobile");
-  const nextMobile = document.getElementById("workNextMobile");
   const dotsWrap = document.getElementById("workDots");
   const counterEl = document.getElementById("workCounter");
   if (!track || !viewport) return;
@@ -351,12 +349,8 @@ function initWorkCarousel() {
 
     const atStart = currentIndex <= 0;
     const atEnd = currentIndex >= maxIndex;
-    [prevBtn, prevMobile].forEach((b) => {
-      if (b) b.disabled = atStart;
-    });
-    [nextBtn, nextMobile].forEach((b) => {
-      if (b) b.disabled = atEnd;
-    });
+    if (prevBtn) prevBtn.disabled = atStart;
+    if (nextBtn) nextBtn.disabled = atEnd;
 
     if (counterEl) {
       const startNum = String(currentIndex + 1).padStart(2, "0");
@@ -380,8 +374,6 @@ function initWorkCarousel() {
 
   if (prevBtn) prevBtn.addEventListener("click", goPrev);
   if (nextBtn) nextBtn.addEventListener("click", goNext);
-  if (prevMobile) prevMobile.addEventListener("click", goPrev);
-  if (nextMobile) nextMobile.addEventListener("click", goNext);
 
   // Touch swipe support
   let touchStartX = 0;

@@ -64,7 +64,7 @@
           <p class="hero__statement">
             Computer Science undergraduate from Rajshahi, Bangladesh building offline-first apps, full-stack web tools, and interfaces where engineering meets restraint — alongside a parallel practice in astrophotography and visual storytelling.
           </p>
-          <a href="#work" class="label hero__cta">View the work &rarr;</a>
+          <a href="#work" class="btn btn--primary hero__cta">View the work &rarr;</a>
         </div>
       </div>
 
@@ -99,7 +99,7 @@
           <p class="hero__statement">
             Computer Science undergraduate from Rajshahi, Bangladesh building offline-first apps, full-stack web tools, and interfaces where engineering meets restraint — alongside a parallel practice in astrophotography and visual storytelling.
           </p>
-          <a href="#work" class="label hero__cta">View the work &rarr;</a>
+          <a href="#work" class="btn btn--primary hero__cta">View the work &rarr;</a>
         </div>
       </div>
     </section>
@@ -111,32 +111,28 @@
           <div class="section-bar__title-group">
             <h2 class="label text-graphite">Selected Work</h2>
             <span class="label work-carousel__counter" id="workCounter">01 &ndash; 03 / 05</span>
+            <a href="work.html" class="label section-bar__link section-bar__all">All projects &rarr;</a>
           </div>
           <div class="section-bar__group">
             <a href="https://github.com/iqbalhasanshanto-dev" target="_blank" rel="noopener" class="label section-bar__link">GitHub &#8599;</a>
-            <a href="work.html" class="label section-bar__link">All projects &rarr;</a>
           </div>
         </div>
 
         <div class="work-carousel" id="workCarousel" aria-roledescription="carousel" aria-label="Selected projects">
-          <button type="button" class="work-carousel__arrow work-carousel__arrow--prev" id="workPrev" aria-label="Previous projects">
-            <span aria-hidden="true">&larr;</span>
-          </button>
-
           <div class="work-carousel__viewport" id="workViewport">
             <div class="work-carousel__track" id="workTrack"></div>
           </div>
 
-          <button type="button" class="work-carousel__arrow work-carousel__arrow--next" id="workNext" aria-label="Next projects">
-            <span aria-hidden="true">&rarr;</span>
-          </button>
-        </div>
-
-        <div class="work-carousel__footer">
-          <div class="work-carousel__dots" id="workDots" role="tablist" aria-label="Carousel pages"></div>
-          <div class="work-carousel__mobile-nav">
-            <button type="button" class="label work-carousel__mobile-btn" id="workPrevMobile">&larr; Prev</button>
-            <button type="button" class="label work-carousel__mobile-btn" id="workNextMobile">Next &rarr;</button>
+          <div class="work-carousel__controls">
+            <div class="work-carousel__dots" id="workDots" role="tablist" aria-label="Carousel pages"></div>
+            <div class="work-carousel__arrows">
+              <button type="button" class="btn btn--outline work-carousel__arrow" id="workPrev" aria-label="Previous projects">
+                <span aria-hidden="true">&larr;</span>
+              </button>
+              <button type="button" class="btn btn--outline work-carousel__arrow" id="workNext" aria-label="Next projects">
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -264,14 +260,14 @@
                 <label for="message" class="label">Project</label>
                 <textarea id="message" name="message" rows="4" placeholder="A few lines about the work, the timeline and the budget." required class="contact-form__textarea"></textarea>
               </div>
-              <button type="submit" class="label contact-form__submit" id="contactSubmit">Send enquiry</button>
+              <button type="submit" class="btn btn--primary contact-form__submit" id="contactSubmit">Send enquiry</button>
             </form>
 
             <div class="contact-sent is-hidden-el" id="contactSent">
               <p class="label text-graphite">Received</p>
               <p class="contact-sent__title">Thank you — your message is with me.</p>
               <p class="contact-sent__note">I usually reply within two working days.</p>
-              <button type="button" class="label contact-sent__reset" id="contactReset">Send another</button>
+              <button type="button" class="btn btn--ghost contact-sent__reset" id="contactReset">Send another</button>
             </div>
           </div>
         </div>
