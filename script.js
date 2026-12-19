@@ -243,10 +243,16 @@ function initHeroSplit() {
 
   const clamp = (val) => Math.min(54, Math.max(46, val));
 
+  // Expand whichever side the cursor is on: left (black) -> 54%, right (white) -> 46%
   hero.addEventListener("mousemove", (event) => {
     const rect = hero.getBoundingClientRect();
-    const pct = clamp(((event.clientX - rect.left) / rect.width) * 100);
+    const ratio = (event.clientX - rect.left) / rect.width;
+    const pct = clamp((1 - ratio) * 100);
     panel.style.setProperty("--hero-split", `${pct.toFixed(2)}%`);
+  });
+
+  hero.addEventListener("mouseleave", () => {
+    panel.style.setProperty("--hero-split", "50%");
   });
 }
 
@@ -691,30 +697,27 @@ function initProjectPage() {
 }
 
 /* =========================================================
-   CONTACT FORM (front-end confirmation state)
+   CONTACT FORM (prefilled mailto delivery to mdiqbalhasan.dev@gmail.com)
 ========================================================= */
 function initContactForm() {
   const form = document.getElementById("contactForm");
   const sent = document.getElementById("contactSent");
   const resetBtn = document.getElementById("contactReset");
-  const submitBtn = document.getElementById("contactSubmit");
   if (!form || !sent) return;
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Sending…";
-    }
-    setTimeout(() => {
-      form.reset();
-      form.classList.add("is-hidden-el");
-      sent.classList.remove("is-hidden-el");
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Send enquiry";
-      }
-    }, 300);
+    const name = (form.elements.name?.value || "").trim();
+    const email = (form.elements.email?.value || "").trim();
+    const message = (form.elements.message?.value || "").trim();
+
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name || "Visitor"}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:mdiqbalhasan.dev@gmail.com?subject=${subject}&body=${body}`;
+
+    form.reset();
+    form.classList.add("is-hidden-el");
+    sent.classList.remove("is-hidden-el");
   });
 
   if (resetBtn) {
