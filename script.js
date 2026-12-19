@@ -241,7 +241,7 @@ function initHeroSplit() {
   const panel = document.getElementById("heroSplitPanel");
   if (!hero || !panel) return;
 
-  const clamp = (val) => Math.min(58, Math.max(42, val));
+  const clamp = (val) => Math.min(54, Math.max(46, val));
 
   hero.addEventListener("mousemove", (event) => {
     const rect = hero.getBoundingClientRect();
@@ -259,7 +259,6 @@ function initWorkCarousel() {
   const prevBtn = document.getElementById("workPrev");
   const nextBtn = document.getElementById("workNext");
   const dotsWrap = document.getElementById("workDots");
-  const counterEl = document.getElementById("workCounter");
   if (!track || !viewport) return;
 
   track.innerHTML = PROJECTS.map((project, index) => {
@@ -316,24 +315,35 @@ function initWorkCarousel() {
     return Math.max(0, PROJECTS.length - getCardsPerView());
   }
 
-  function renderDots(maxIndex) {
+  let dotCount = -1;
+
+  function syncDots(maxIndex) {
     if (!dotsWrap) return;
     const count = maxIndex + 1;
-    dotsWrap.innerHTML = Array.from({ length: count }, (_, idx) => {
-      const active = idx === currentIndex ? " is-active" : "";
-      return `<button type="button" class="work-carousel__dot${active}" data-slide="${idx}" role="tab" aria-selected="${idx === currentIndex}" aria-label="Show slide ${idx + 1}"></button>`;
-    }).join("");
+    if (count !== dotCount) {
+      dotCount = count;
+      dotsWrap.innerHTML = Array.from({ length: count }, (_, idx) => {
+        const active = idx === currentIndex ? " is-active" : "";
+        return `<button type="button" class="work-carousel__dot${active}" data-slide="${idx}" role="tab" aria-selected="${idx === currentIndex}" aria-label="Show slide ${idx + 1}"></button>`;
+      }).join("");
 
-    dotsWrap.querySelectorAll(".work-carousel__dot").forEach((dot) => {
-      dot.addEventListener("click", () => {
-        currentIndex = Number(dot.getAttribute("data-slide")) || 0;
-        updateCarousel();
+      dotsWrap.querySelectorAll(".work-carousel__dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          currentIndex = Number(dot.getAttribute("data-slide")) || 0;
+          updateCarousel();
+        });
       });
+      return;
+    }
+
+    dotsWrap.querySelectorAll(".work-carousel__dot").forEach((dot, idx) => {
+      const active = idx === currentIndex;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-selected", String(active));
     });
   }
 
   function updateCarousel() {
-    const perView = getCardsPerView();
     const maxIndex = getMaxIndex();
     currentIndex = Math.min(Math.max(0, currentIndex), maxIndex);
 
@@ -350,14 +360,7 @@ function initWorkCarousel() {
     if (prevBtn) prevBtn.disabled = atStart;
     if (nextBtn) nextBtn.disabled = atEnd;
 
-    if (counterEl) {
-      const startNum = String(currentIndex + 1).padStart(2, "0");
-      const endNum = String(Math.min(PROJECTS.length, currentIndex + perView)).padStart(2, "0");
-      const totalNum = String(PROJECTS.length).padStart(2, "0");
-      counterEl.textContent = perView === 1 ? `${startNum} / ${totalNum}` : `${startNum} – ${endNum} / ${totalNum}`;
-    }
-
-    renderDots(maxIndex);
+    syncDots(maxIndex);
   }
 
   function goPrev() {
